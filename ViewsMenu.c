@@ -80,9 +80,11 @@
                   _Optional char into strdup.
   CJB: 21-Sep-26: Declare variables when they are first assigned.
   CJB: 21-Sep-26: Use CONTAINER_OF to recover view records from list items.
+  CJB: 31-Dec-26: Allow full-width Toolbox event codes on 16-bit int targets.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -464,7 +466,7 @@ static CONST _kernel_oserror *lookup_error(const char *token)
 
 /* ----------------------------------------------------------------------- */
 
-static int parent_about_to_be_shown(int           event_code,
+static int parent_about_to_be_shown(int32_t       event_code,
                                     ToolboxEvent *event,
                                     IdBlock      *id_block,
                                     void         *handle)
@@ -487,7 +489,7 @@ static int parent_about_to_be_shown(int           event_code,
 
 /* ----------------------------------------------------------------------- */
 
-static int parent_has_been_hidden(int           event_code,
+static int parent_has_been_hidden(int32_t       event_code,
                                   ToolboxEvent *event,
                                   IdBlock      *id_block,
                                   void         *handle)
@@ -508,7 +510,7 @@ static int parent_has_been_hidden(int           event_code,
 
 /* ----------------------------------------------------------------------- */
 
-static int menu_selection(int           event_code,
+static int menu_selection(int32_t       event_code,
                           ToolboxEvent *event,
                           IdBlock      *id_block,
                           void         *handle)
