@@ -81,9 +81,11 @@
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 28-Oct-26: Explicitly initialise the RAM fetch buffer pointer to null,
                   using a cast to preserve its existing type.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
@@ -189,7 +191,7 @@ _Optional CONST _kernel_oserror *loader2_initialise(void)
 _Optional CONST _kernel_oserror *loader2_initialise(_Optional MessagesFD *mfd)
 #endif
 {
-  unsigned int mask;
+  uint32_t mask;
 
   assert(!initialised);
   NOT_USED(initialised);

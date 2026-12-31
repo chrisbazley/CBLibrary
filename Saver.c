@@ -81,9 +81,11 @@
   CJB: 21-Sep-26: Declare variables when they are first assigned.
   CJB: 21-Sep-26: Use CONTAINER_OF to recover save records from list items.
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -204,7 +206,7 @@ static _Optional MessagesFD *desc;
 
 _Optional CONST _kernel_oserror *saver_initialise(int task_handle, _Optional MessagesFD *mfd)
 {
-  unsigned int mask;
+  uint32_t mask;
 
   DEBUGF("Saver: initialising with task handle 0x%x and messages file "
          "descriptor %p\n", task_handle, (void *)mfd);

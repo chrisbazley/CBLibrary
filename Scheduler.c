@@ -71,6 +71,7 @@
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
   CJB: 10-May-26: Cast the time passed to event_poll_idle to stop a warning.
   CJB: 02-Aug-26: Delete unused variable 'list_changed'.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
  */
 
 /* ISO library headers */
@@ -617,7 +618,7 @@ static void cancel_ticker(void)
 
 static void _scheduler_mask_nulls(bool mask)
 {
-  unsigned int event_mask;
+  uint32_t event_mask;
   event_get_mask(&event_mask);
   if (mask)
   {

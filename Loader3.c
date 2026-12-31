@@ -48,9 +48,11 @@
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 28-Oct-26: Explicitly initialise RAM buffer anchors to null, using
                   casts to preserve their existing types.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
@@ -689,7 +691,7 @@ _Optional CONST _kernel_oserror *loader3_initialise(_Optional MessagesFD *const 
                                            (void *)NULL));
 
   /* Ensure that messages are not masked */
-  unsigned int mask;
+  uint32_t mask;
   event_get_mask(&mask);
   CLEAR_BITS(mask, Wimp_Poll_UserMessageMask |
                    Wimp_Poll_UserMessageRecordedMask |

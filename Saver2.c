@@ -33,9 +33,11 @@
   CJB: 21-Sep-26: Use CONTAINER_OF to recover save records from list items.
   CJB: 28-Oct-26: Explicitly initialise the RAM buffer anchor to null, using
                   a cast to preserve its existing type.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -733,7 +735,7 @@ _Optional CONST _kernel_oserror *saver2_initialise(int const task_handle,
                                            (void *)NULL));
 
   /* Ensure that messages are not masked */
-  unsigned int mask;
+  uint32_t mask;
   event_get_mask(&mask);
   CLEAR_BITS(mask, Wimp_Poll_UserMessageMask |
                    Wimp_Poll_UserMessageRecordedMask |

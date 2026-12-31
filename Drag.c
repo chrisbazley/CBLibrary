@@ -83,9 +83,11 @@
   CJB: 02-Aug-26: Make definition of 'desc' conditional because it may be unused.
   CJB: 21-Sep-26: Declare variables when they are first assigned.
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -188,7 +190,7 @@ _Optional CONST _kernel_oserror *drag_initialise(
 #endif /* CBLIB_OBSOLETE */
 )
 {
-  unsigned int mask;
+  uint32_t mask;
 
   assert(!initialised);
   NOT_USED(initialised);
