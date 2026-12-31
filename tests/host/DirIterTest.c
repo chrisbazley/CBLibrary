@@ -2,10 +2,11 @@
  * Copyright (C) 2026 Christopher Bazley
  */
 #undef NDEBUG
+#include <stdint.h>
 #include <limits.h>
 #include "../../DirIter.c"
 
-_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int errnum,
+_kernel_oserror *messagetrans_error_lookup(MessagesFD *mfd, int32_t errnum,
   const char *token, size_t nparam, ...)
 {
   static _kernel_oserror error;

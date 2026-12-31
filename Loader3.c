@@ -50,6 +50,7 @@
                   casts to preserve their existing types.
   CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
   CJB: 31-Dec-26: Preserve full-width Wimp message action codes.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -178,7 +179,7 @@ static void report_fail(LoadOpData *const load_op_data,
 
   if (e != NULL)
   {
-    DEBUGF("Loader3: Error 0x%x, %s\n", e->errnum, e->errmess);
+    DEBUGF("Loader3: Error %" PRId32 ", %s\n", e->errnum, e->errmess);
   }
 
   if (load_op_data->failed_method)
@@ -577,7 +578,7 @@ static int dataload_handler(WimpMessage *const message,
       {
         /* It's too late to report failure because the client has already
            loaded the data. */
-        DEBUGF("Loader3: Failed to send DataLoadAck: 0x%x, %s\n",
+        DEBUGF("Loader3: Failed to send DataLoadAck: %" PRId32 ", %s\n",
           e->errnum, e->errmess);
       }
     }

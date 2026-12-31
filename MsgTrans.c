@@ -57,9 +57,11 @@
   CJB: 21-Sep-26: Declare variables when they are first assigned.
   CJB: 08-Nov-26: Added string-buffer message lookup functions.
   CJB: 09-Nov-26: Delegate string-buffer output to CBOSLib veneers.
+  CJB: 31-Dec-26: Preserve full-width error numbers.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdarg.h>
 #include <string.h>
 
@@ -157,7 +159,7 @@ char *msgs_lookup_subn(const char *token, size_t nparam, ...)
 
 /* ----------------------------------------------------------------------- */
 
-CONST _kernel_oserror *msgs_error(int errnum, const char *token)
+CONST _kernel_oserror *msgs_error(int32_t errnum, const char *token)
 {
   assert(token != NULL);
   return msgs_error_subn(errnum, token, 0);
@@ -165,7 +167,7 @@ CONST _kernel_oserror *msgs_error(int errnum, const char *token)
 
 /* ----------------------------------------------------------------------- */
 
-CONST _kernel_oserror *msgs_error_subn(int errnum, const char *token, size_t nparam, ...)
+CONST _kernel_oserror *msgs_error_subn(int32_t errnum, const char *token, size_t nparam, ...)
 {
   /* look up error message and create error block, with substitution of a
      variable number of parameters */
@@ -246,7 +248,7 @@ char *msgs_globalsub(const char *token, const char *param0, const char *param1, 
 
 /* ----------------------------------------------------------------------- */
 
-_Optional CONST _kernel_oserror *msgs_errorsubn(int errnum, const char *token, size_t nparam, ...)
+_Optional CONST _kernel_oserror *msgs_errorsubn(int32_t errnum, const char *token, size_t nparam, ...)
 {
   /* look up error message and create error block, with substitution of a
      variable number of parameters */

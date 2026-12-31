@@ -35,6 +35,7 @@
                   a cast to preserve its existing type.
   CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
   CJB: 31-Dec-26: Preserve full-width Wimp message action codes.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
@@ -219,7 +220,7 @@ static void failed(SaveOpData *const save_op_data,
 
   if (e != NULL)
   {
-    DEBUGF("Saver2: Error 0x%x, %s\n", e->errnum, e->errmess);
+    DEBUGF("Saver2: Error %" PRId32 ", %s\n", e->errnum, e->errmess);
   }
 
   if (save_op_data->failed_method)

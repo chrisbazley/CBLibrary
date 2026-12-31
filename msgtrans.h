@@ -44,12 +44,14 @@ History:
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
   CJB: 08-Nov-26: Declared string-buffer message lookup functions.
   CJB: 09-Nov-26: String-buffer lookup veneers now use CBOSLib.
+  CJB: 31-Dec-26: Preserve full-width error numbers.
 */
 
 #ifndef MsgTrans_h
 #define MsgTrans_h
 
 /* Acorn C/C++ library headers */
+#include <stdint.h>
 #include "toolbox.h"
 #include "kernel.h"
 
@@ -112,7 +114,7 @@ char *msgs_lookup_subn(const char */*token*/, size_t /*nparam*/, ...);
     *          was not found.
     */
 
-CONST _kernel_oserror *msgs_error(int /*errnum*/, const char */*token*/);
+CONST _kernel_oserror *msgs_error(int32_t /*errnum*/, const char */*token*/);
    /*
     * Looks up the message associated with the specified token, first in any
     * messages file associated with this module by an earlier call to
@@ -124,7 +126,7 @@ CONST _kernel_oserror *msgs_error(int /*errnum*/, const char */*token*/);
     *          error number and message if the token was not found.
     */
 
-CONST _kernel_oserror *msgs_error_subn(int          /*errnum*/,
+CONST _kernel_oserror *msgs_error_subn(int32_t      /*errnum*/,
                                        const char  */*token*/,
                                        size_t       /*nparam*/,
                                        ...);
@@ -161,7 +163,7 @@ char *msgs_globalsub(const char */*token*/,
                      const char */*param2*/,
                      const char */*param3*/);
 
-_Optional CONST _kernel_oserror *msgs_errorsubn(int           /*errnum*/,
+_Optional CONST _kernel_oserror *msgs_errorsubn(int32_t       /*errnum*/,
                                       const char   */*token*/,
                                       size_t        /*nparam*/,
                                       ...);

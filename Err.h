@@ -49,12 +49,14 @@ History:
   CJB: 04-Jun-21: Redefined the macro err_check_fatal() and the function
                   err_check() as inline functions.
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
+  CJB: 31-Dec-26: Preserve full-width error numbers.
 */
 
 #ifndef Err_h
 #define Err_h
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stdbool.h>
 
 /* Acorn C/C++ library headers */
@@ -138,7 +140,7 @@ static inline void err_check_fatal(_Optional const _kernel_oserror *const er)
     * application.
     */
 
-void err_report(int /*num*/, const char * /*mess*/);	/* OK button only */
+void err_report(int32_t /*num*/, const char * /*mess*/);	/* OK button only */
    /*
     * Reports the error message 'mess' in a standard non-multitasking Wimp
     * error box, returning when the user clicks the 'Continue' button. This
@@ -149,7 +151,7 @@ void err_report(int /*num*/, const char * /*mess*/);	/* OK button only */
     * rather than reported to the user.
     */
 
-void err_complain(int /*num*/, const char * /*mess*/);	/* Cancel & OK buttons */
+void err_complain(int32_t /*num*/, const char * /*mess*/);	/* Cancel & OK buttons */
    /*
     * Reports the error message 'mess' in a standard non-multitasking Wimp
     * error box. 'num' will be used to fill in the first word of the error
@@ -159,7 +161,7 @@ void err_complain(int /*num*/, const char * /*mess*/);	/* Cancel & OK buttons */
     * then the error will be recorded rather than reported to the user.
     */
 
-void err_complain_fatal(int /*num*/, const char * /*mess*/);	/* Cancel button only */
+void err_complain_fatal(int32_t /*num*/, const char * /*mess*/);	/* Cancel button only */
    /*
     * Reports the error message 'mess' in a standard non-multitasking Wimp
     * error box, and then quits the program.

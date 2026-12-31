@@ -47,9 +47,11 @@
   CJB: 01-Nov-18: Replaced DEBUG macro usage with DEBUGF.
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
    CJB: 21-Sep-26: Declare variables when they are first assigned.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -80,7 +82,7 @@ _Optional CONST _kernel_oserror *get_date_stamp(const char *f, OS_DateAndTime *u
   _Optional CONST _kernel_oserror *e = os_file_read_cat_no_path(f, &cat);
   if (e != NULL)
   {
-    DEBUGF("DateStamp: SWI returned error 0x%x '%s'\n",
+    DEBUGF("DateStamp: SWI returned error %" PRId32 " '%s'\n",
            e->errnum, e->errmess);
   }
   else if (cat.object_type == ObjectType_NotFound)
