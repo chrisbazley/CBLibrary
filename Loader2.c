@@ -81,10 +81,13 @@
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 28-Oct-26: Explicitly initialise the RAM fetch buffer pointer to null,
                   using a cast to preserve its existing type.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
+  CJB: 31-Dec-26: Preserve full-width Wimp message action codes.
 */
 
 /* ISO library headers */
 #include <stdlib.h>
+#include <inttypes.h>
 #include <string.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -131,7 +134,7 @@ typedef struct
 {
   LinkedListItem          list_item;
   int                     last_message_ref;
-  int                     last_message_type;
+  int32_t                 last_message_type;
   bool                    RAM_capable:1;
   bool                    idle_function:1;
   bool                    no_flex_budge:1;
@@ -189,7 +192,7 @@ _Optional CONST _kernel_oserror *loader2_initialise(void)
 _Optional CONST _kernel_oserror *loader2_initialise(_Optional MessagesFD *mfd)
 #endif
 {
-  unsigned int mask;
+  uint32_t mask;
 
   assert(!initialised);
   NOT_USED(initialised);
@@ -958,6 +961,6 @@ static void _ldr2_retain_my_ref(LoadOpData *load_op_data, const WimpMessage *msg
   load_op_data->last_message_ref = msg->hdr.my_ref;
   load_op_data->last_message_type = msg->hdr.action_code;
 
-  DEBUGF("Loader2: sent message with code %d and ref. %d in reply to %d\n",
+  DEBUGF("Loader2: sent message with code %" PRId32 " and ref. %d in reply to %d\n",
         msg->hdr.action_code, msg->hdr.my_ref, msg->hdr.your_ref);
 }

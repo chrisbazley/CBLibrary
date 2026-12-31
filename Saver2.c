@@ -33,10 +33,13 @@
   CJB: 21-Sep-26: Use CONTAINER_OF to recover save records from list items.
   CJB: 28-Oct-26: Explicitly initialise the RAM buffer anchor to null, using
                   a cast to preserve its existing type.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
+  CJB: 31-Dec-26: Preserve full-width Wimp message action codes.
 */
 
 /* ISO library headers */
 #include <stdlib.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
@@ -300,7 +303,7 @@ static _Optional CONST _kernel_oserror *send_msg(SaveOpData *const save_op_data,
 
   ON_ERR_RTN_E(wimp_send_message(code, msg, handle, icon, NULL));
   save_op_data->last_message_ref = msg->hdr.my_ref;
-  DEBUGF("Saver2: sent message with code %d and ref. %d\n",
+  DEBUGF("Saver2: sent message with code %" PRId32 " and ref. %d\n",
          msg->hdr.action_code, msg->hdr.my_ref);
 
   return NULL;
@@ -315,7 +318,7 @@ static bool send_dataload(SaveOpData *const save_op_data,
   assert(message != NULL);
   assert(message->hdr.action_code == Wimp_MDataSaveAck);
 
-  DEBUGF("Saver2: Acting upon message code %d received for operation %p\n",
+  DEBUGF("Saver2: Acting upon message code %" PRId32 " received for operation %p\n",
         message->hdr.action_code, (void *)save_op_data);
 
   if (!save_file(save_op_data, message->data.data_save_ack.leaf_name))
@@ -638,7 +641,7 @@ static int ramfetch_handler(WimpMessage *const message,
 
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 msg_handlers[] =
@@ -733,7 +736,7 @@ _Optional CONST _kernel_oserror *saver2_initialise(int const task_handle,
                                            (void *)NULL));
 
   /* Ensure that messages are not masked */
-  unsigned int mask;
+  uint32_t mask;
   event_get_mask(&mask);
   CLEAR_BITS(mask, Wimp_Poll_UserMessageMask |
                    Wimp_Poll_UserMessageRecordedMask |

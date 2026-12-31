@@ -48,10 +48,12 @@
                   Explicitly initialise the released entity's client handle
                   to null, using a cast to preserve the existing pointer type.
   CJB: 28-Nov-26: Remove redundant casts of NULL to function pointer types.
+  CJB: 31-Dec-26: Allow full-width Wimp message action codes in handler tables.
 */
 
 /* ISO library headers */
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -865,7 +867,7 @@ static int datarequest_handler(WimpMessage *const message, void *const handle)
 
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 msg_handlers[] =

@@ -30,9 +30,11 @@
   CJB: 23-Dec-14: Apply Fortify to Event library function calls.
   CJB: 18-Apr-15: Assertions are now provided by debug.h.
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
  */
 
 /* ISO library headers */
+#include <stdint.h>
 
 /* Acorn C/C++ library headers */
 #include "event.h"
@@ -51,7 +53,7 @@ void nullpoll_register(void)
   if (++num_null_pollers == 1)
   {
     /* We have first client - unmask null events */
-    unsigned int event_mask;
+    uint32_t event_mask;
 
     DEBUGF("NullPoll: Unmasking null events (first client registered)\n");
     event_get_mask(&event_mask);
@@ -76,7 +78,7 @@ void nullpoll_deregister(void)
   if (--num_null_pollers == 0)
   {
     /* We have run out of clients - mask null events */
-    unsigned int event_mask;
+    uint32_t event_mask;
 
     DEBUGF("NullPoll: Masking null events (last client deregistered)\n");
     event_get_mask(&event_mask);

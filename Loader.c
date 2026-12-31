@@ -166,11 +166,14 @@
   CJB: 21-Sep-26: Use CONTAINER_OF to recover loader records from list items.
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 09-Nov-26: Produce canonical paths in caller-owned string buffers.
+  CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
+  CJB: 31-Dec-26: Allow full-width Wimp message action codes in handler tables.
 */
 
 #ifdef CBLIB_OBSOLETE /* Use c.Loader2 instead */
 
 /* ISO library headers */
+#include <stdint.h>
 #include "strb.h"
 #include "OSFSCntrl.h"
 #include <stdlib.h>
@@ -284,7 +287,7 @@ static unsigned int control_flags;
 static bool initialised = false;
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 msg_handlers[] =
@@ -309,7 +312,7 @@ msg_handlers[] =
 
 _Optional CONST _kernel_oserror *loader_initialise(unsigned int flags)
 {
-  unsigned int mask;
+  uint32_t mask;
 
   assert(!initialised);
   NOT_USED(initialised);
