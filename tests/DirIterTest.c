@@ -18,7 +18,7 @@
  */
 
 /* ISO library headers */
-#include <stdint.h>
+#include <inttypes.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
@@ -176,7 +176,7 @@ static void check_os_error(_Optional const _kernel_oserror *e)
 {
   if (e != NULL)
   {
-    printf("Error 0x%x %s\n", e->errnum, e->errmess);
+    printf("Error %" PRId32 " %s\n", e->errnum, e->errmess);
     exit(EXIT_FAILURE);
   }
 }

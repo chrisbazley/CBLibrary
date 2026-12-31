@@ -99,11 +99,12 @@
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 28-Nov-26: Remove redundant casts of NULL to function pointer types.
   CJB: 31-Dec-26: Allow full-width Wimp message action codes in handler tables.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
 #include <stddef.h>
-#include <stdint.h>
+#include <inttypes.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -1146,7 +1147,7 @@ static _Optional CONST _kernel_oserror *_ent_probe_or_request(
         }
         else
         {
-          DEBUGF("error 0x%x '%s'\n", e->errnum, e->errmess);
+          DEBUGF("error %" PRId32 " '%s'\n", e->errnum, e->errmess);
         }
         assert(e == NULL || data == NULL);
         callback->funct(e,

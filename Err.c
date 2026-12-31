@@ -78,9 +78,11 @@
                   Rewrote fancy_error() to use an internal buffer allocated
                   by messagetrans_error_lookup() instead of by its caller.
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
+  CJB: 31-Dec-26: Preserve full-width error numbers.
 */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -121,7 +123,7 @@ static char err_buttons[MaxButtonsLen + 1];
 /* ----------------------------------------------------------------------- */
 /*                         Private functions                               */
 
-static _kernel_oserror *fancy_error(int const errnum, const char *const errmess,
+static _kernel_oserror *fancy_error(int32_t const errnum, const char *const errmess,
   bool const fatal)
 {
   char const *token = "FatErr";
@@ -137,7 +139,7 @@ static _kernel_oserror *fancy_error(int const errnum, const char *const errmess,
 static void err_box_continue(_kernel_oserror *const er)
 {
   int button;
-  DEBUGF("Err: Reporting non-fatal error 0x%x '%s'\n", er->errnum, er->errmess);
+  DEBUGF("Err: Reporting non-fatal error %" PRId32 " '%s'\n", er->errnum, er->errmess);
 
   if (riscos_350)
   {
@@ -168,7 +170,7 @@ static void err_box_continue(_kernel_oserror *const er)
 
 static void err_box_die(_kernel_oserror *const er)
 {
-  DEBUGF("Err: Reporting fatal error 0x%x '%s'\n", er->errnum, er->errmess);
+  DEBUGF("Err: Reporting fatal error %" PRId32 " '%s'\n", er->errnum, er->errmess);
   if (riscos_350)
   {
     /* Nice error box */
@@ -189,7 +191,7 @@ static void err_box_die(_kernel_oserror *const er)
 
 /* ----------------------------------------------------------------------- */
 
-static bool err_was_suppressed(int const num, const char *const mess)
+static bool err_was_suppressed(int32_t const num, const char *const mess)
 {
   assert(mess);
   NOT_USED(mess);
@@ -198,7 +200,7 @@ static bool err_was_suppressed(int const num, const char *const mess)
   /* Should we preserve the error for posterity? */
   if (suppress_errors)
   {
-    DEBUGF("Err: Suppressing error 0x%x '%s'\n", num, mess);
+    DEBUGF("Err: Suppressing error %" PRId32 " '%s'\n", num, mess);
     if (recorded_error.errmess[0] == '\0')
     {
       recorded_error.errnum = num;
@@ -233,7 +235,7 @@ _Optional CONST _kernel_oserror *err_dump_suppressed(void)
     return NULL;
   }
 
-  DEBUGF("Err: Dumping suppressed error 0x%x '%s'\n",
+  DEBUGF("Err: Dumping suppressed error %" PRId32 " '%s'\n",
          recorded_error.errnum, recorded_error.errmess);
 
   return &recorded_error;
@@ -289,7 +291,7 @@ void err_check_fatal_rep(const _kernel_oserror *const er)
 
 /* ----------------------------------------------------------------------- */
 
-void err_report(int const num, const char *const mess)
+void err_report(int32_t const num, const char *const mess)
 {
   if (!err_was_suppressed(num, mess))
   {
@@ -302,7 +304,7 @@ void err_report(int const num, const char *const mess)
 
 /* ----------------------------------------------------------------------- */
 
-void err_complain(int const num, const char *const mess)
+void err_complain(int32_t const num, const char *const mess)
 {
   if (!err_was_suppressed(num, mess))
   {
@@ -312,7 +314,7 @@ void err_complain(int const num, const char *const mess)
 
 /* ----------------------------------------------------------------------- */
 
-void err_complain_fatal(int const num, const char *const mess)
+void err_complain_fatal(int32_t const num, const char *const mess)
 {
   err_box_die(fancy_error(num, mess, true));
 }

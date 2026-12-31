@@ -35,9 +35,11 @@
   CJB: 11-Dec-20: Prefer to declare variable with initializer.
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
    CJB: 21-Sep-26: Declare variables when they are first assigned.
+  CJB: 31-Dec-26: Print full-width error numbers.
 */
 
 /* ISO library headers */
+#include <inttypes.h>
 #include <stdlib.h>
 
 /* Acorn C/C++ library headers */
@@ -87,14 +89,14 @@ _Optional CONST _kernel_oserror *canonicalise(_Optional char **b, _Optional cons
       }
       else
       {
-        DEBUGF("Canonical: SWI error 0x%x '%s' (2)\n", e->errnum, e->errmess);
+        DEBUGF("Canonical: SWI error %" PRId32 " '%s' (2)\n", e->errnum, e->errmess);
         free(result);
       }
     }
   }
   else
   {
-    DEBUGF("Canonical: SWI error 0x%x '%s' (1)\n", e->errnum, e->errmess);
+    DEBUGF("Canonical: SWI error %" PRId32 " '%s' (1)\n", e->errnum, e->errmess);
   }
 
   if (e) {
