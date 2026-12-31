@@ -167,6 +167,7 @@
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 09-Nov-26: Produce canonical paths in caller-owned string buffers.
   CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
+  CJB: 31-Dec-26: Allow full-width Wimp message action codes in handler tables.
 */
 
 #ifdef CBLIB_OBSOLETE /* Use c.Loader2 instead */
@@ -286,7 +287,7 @@ static unsigned int control_flags;
 static bool initialised = false;
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 msg_handlers[] =

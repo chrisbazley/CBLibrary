@@ -49,11 +49,12 @@
   CJB: 28-Oct-26: Explicitly initialise RAM buffer anchors to null, using
                   casts to preserve their existing types.
   CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
+  CJB: 31-Dec-26: Preserve full-width Wimp message action codes.
 */
 
 /* ISO library headers */
-#include <stdint.h>
 #include <stdlib.h>
+#include <inttypes.h>
 #include <string.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -88,13 +89,13 @@
 typedef struct
 {
   LinkedListItem list_item;
-  int   last_message_ref;
-  int   last_message_type;
-  int   bytes_received;
-  bool  RAM_capable:1;
-  bool  idle_function:1;
-  bool  no_flex_budge:1;
-  bool  have_RAM_buffer:1;
+  int     last_message_ref;
+  int32_t last_message_type;
+  int     bytes_received;
+  bool    RAM_capable:1;
+  bool    idle_function:1;
+  bool    no_flex_budge:1;
+  bool    have_RAM_buffer:1;
   union {
     char nil;
     void *ptr;
@@ -283,7 +284,7 @@ static _Optional CONST _kernel_oserror *send_msg(LoadOpData *const load_op_data,
 
   load_op_data->last_message_ref = msg->hdr.my_ref;
   load_op_data->last_message_type = msg->hdr.action_code;
-  DEBUGF("Loader3: sent message with code %d and ref. %d in reply to %d\n",
+  DEBUGF("Loader3: sent message with code %" PRId32 " and ref. %d in reply to %d\n",
          msg->hdr.action_code, msg->hdr.my_ref, msg->hdr.your_ref);
 
   return NULL;

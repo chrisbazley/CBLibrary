@@ -98,10 +98,12 @@
   CJB: 21-Sep-26: Use CONTAINER_OF to recover request records from list items.
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 28-Nov-26: Remove redundant casts of NULL to function pointer types.
+  CJB: 31-Dec-26: Allow full-width Wimp message action codes in handler tables.
 */
 
 /* ISO library headers */
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -203,7 +205,7 @@ static const int empty_list[] =
 
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 msg_handlers[] =

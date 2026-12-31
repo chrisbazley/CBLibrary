@@ -82,11 +82,12 @@
   CJB: 21-Sep-26: Use CONTAINER_OF to recover save records from list items.
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
   CJB: 31-Dec-26: Preserve all bits of the Wimp poll mask.
+  CJB: 31-Dec-26: Preserve full-width Wimp message action codes.
 */
 
 /* ISO library headers */
-#include <stdint.h>
 #include <stdlib.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
@@ -180,7 +181,7 @@ static int  client_task;
 static LinkedList save_op_data_list;
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 msg_handlers[] =
@@ -700,7 +701,7 @@ static void _svr_save_as_file(SaveOpData *save_op_data, WimpMessage *message)
   assert(message != NULL);
   assert(message->hdr.action_code == Wimp_MDataSaveAck);
 
-  DEBUGF("Saver: Acting upon message code %d received for operation %p\n",
+  DEBUGF("Saver: Acting upon message code %" PRId32 " received for operation %p\n",
         message->hdr.action_code, (void *)save_op_data);
 
   hourglass_on();
