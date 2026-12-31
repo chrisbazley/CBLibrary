@@ -34,9 +34,11 @@
   CJB: 01-Nov-18: Replaced DEBUG macro usage with DEBUGF.
   CJB: 09-May-25: Dogfooding the _Optional qualifier.
   CJB: 22-Sep-26: Assert the expected Wimp message type in message handlers.
+  CJB: 31-Dec-26: Allow full-width Toolbox event codes on 16-bit int targets.
 */
 
 /* ISO library headers */
+#include <stdint.h>
 #include <stddef.h>
 
 /* Acorn C/C++ library headers */
@@ -74,7 +76,7 @@ _Optional CONST _kernel_oserror *InputFocus_initialise(void)
 
 /* ----------------------------------------------------------------------- */
 
-int InputFocus_recordcaretpos(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+int InputFocus_recordcaretpos(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Can only handle those classes for which we know how to get window
   handle. Also, the AboutToBeShown event blocks for these 3 have a

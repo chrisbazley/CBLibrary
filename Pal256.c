@@ -95,6 +95,7 @@
   CJB: 29-Sep-26: Use VDUVar constants to read mode variables.
   CJB: 30-Sep-26: Designate mode variable indices and derive the result array
                   size from the input list.
+  CJB: 31-Dec-26: Allow full-width Toolbox event codes on 16-bit int targets.
 */
 
 /* ISO library headers */
@@ -465,7 +466,7 @@ static _Optional CONST _kernel_oserror *display_colour(Pal256Data *pal_data, int
 
 /* ----------------------------------------------------------------------- */
 #ifdef KEY_CONTROL
-static int key_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int key_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   Pal256Data *pal_data = handle;
   NOT_USED(id_block);
@@ -537,7 +538,7 @@ static int key_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, v
 
 /* ----------------------------------------------------------------------- */
 
-static int numberrange_value_changed(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int numberrange_value_changed(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   Pal256Data *pal_data = handle;
   NumberRangeValueChangedEvent *nrvce = (NumberRangeValueChangedEvent *)event;
@@ -560,7 +561,7 @@ static int numberrange_value_changed(int event_code, ToolboxEvent *event, IdBloc
 #endif /* KEY_CONTROL */
 /* ----------------------------------------------------------------------- */
 
-static int actionbutton_selected(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int actionbutton_selected(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   _Optional CONST _kernel_oserror *e = NULL;
   Pal256Data *pal_data = handle;
@@ -928,7 +929,7 @@ static _Optional CONST _kernel_oserror *draw_colour(PaletteEntry colour,
 
 /* ----------------------------------------------------------------------- */
 
-static int object_deleted(int           event_code,
+static int object_deleted(int32_t       event_code,
                           ToolboxEvent *event,
                           IdBlock      *id_block,
                           void         *handle)
